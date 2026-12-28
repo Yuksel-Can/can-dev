@@ -1,0 +1,43 @@
+<canvas #canvas class="snow" aria-hidden="true"></canvas>
+
+
+
+@if (controls()) {
+  <div class="controls">
+    <div class="actions">
+      <button type="button" (click)="buildSnowman()">Kardan adam yap</button>
+      <button type="button" (click)="throwSnowball()">Kar topu at</button>
+      <button type="button" (click)="shake()">Silkele</button>
+      <button type="button" (click)="melt()">Erit</button>
+    </div>
+    <div class="dials">
+      <label class="dial">
+        <span>Yağış</span><span class="reading">{{ snowfallName() }}</span>
+        <input
+          #amount
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          [value]="snowfall()"
+          [attr.aria-valuetext]="snowfallName()"
+          (input)="snowfall.set(+amount.value)"
+        />
+      </label>
+      <label class="dial">
+        <span>Rüzgâr</span><span class="reading">{{ windName() }}</span>
+        <input
+          #speed
+          type="range"
+          min="-1"
+          max="1"
+          step="0.05"
+          [value]="wind()"
+          [attr.aria-valuetext]="windName()"
+          (input)="wind.set(+speed.value)"
+        />
+      </label>
+    </div>
+  </div>
+  <p class="status" role="status">{{ status() }}</p>
+}

@@ -1,0 +1,12 @@
+.doodle-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('/assets/img/doodle-new2.png') center / cover;
+    opacity: 0.1;
+    border-radius: 30px;
+    pointer-events: none;
+}
+.doodle-bg > div {
+    z-index: 1;
+}

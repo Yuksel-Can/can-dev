@@ -1,0 +1,246 @@
+/*
+ * Renkleri dışarıdan değiştirmek için aynı değişkenleri kendi stilinde yaz:
+ *   app-snow-prompt-bar { --snow-knit: #1f6f5c; --accent: #ffd166; }
+ * Varsayılanlar `:where` içinde durur; böylece senin yazdığın her kural onları ezer.
+ */
+:where(:host) {
+  --bar: #0f2231;
+  --bar-line: rgb(190 216 235 / 0.16);
+  --bar-text: #eef5fa;
+  --bar-muted: #93abbd;
+  --accent: #ff9a3c;
+  --accent-text: #2b1500;
+
+  --snow-flake: #ffffff;
+  --snow-light: #ffffff;
+  --snow-body: #e3edf7;
+  --snow-shade: #aac4db;
+  --snow-shadow: rgb(2 10 18 / 0.09);
+  --snow-edge: transparent;
+  --snow-drip: #a9d2ee;
+  --snow-knit: #c8324b;
+  --snow-motif: #ffe6cf;
+  --snow-coal: #1c2833;
+  --snow-carrot: #f58a2c;
+  --snow-twig: #8b6347;
+}
+
+:where(:host([data-theme='light'])) {
+  --bar: #f7fafc;
+  --bar-line: rgb(40 76 102 / 0.2);
+  --bar-text: #13293a;
+  --bar-muted: #587083;
+  --accent: #f28a1e;
+
+  --snow-flake: #b3cbde;
+  --snow-body: #dde9f4;
+  --snow-shade: #8fafca;
+  --snow-shadow: rgb(38 74 102 / 0.055);
+  --snow-edge: #9dbad1;
+  --snow-drip: #5fa3cf;
+  --snow-twig: #6d4a33;
+}
+
+:host {
+  display: block;
+  position: relative;
+  // Canvas, hedef karttan önceki grid hücresinde olsa da taşan taneler kartın
+  // kenarlarından aşağı inerken onun arkasına düşmesin.
+  z-index: 4;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 10px 14px;
+  border-radius: 26px;
+  background: var(--bar);
+  box-shadow: inset 0 0 0 1px var(--bar-line);
+  color: var(--bar-text);
+
+  &:focus-within {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
+
+.field {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: 196px;
+  padding: 12px 8px 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  resize: none;
+  scrollbar-width: thin;
+
+  &::placeholder {
+    color: var(--bar-muted);
+    opacity: 1;
+  }
+}
+
+.send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+
+  &:disabled {
+    background: var(--bar-line);
+    color: var(--bar-muted);
+    cursor: default;
+  }
+
+  svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 28px;
+  margin-top: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -12px;
+
+  button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, currentColor 14%, transparent);
+      }
+    }
+  }
+}
+
+.dials {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 24px;
+  max-width: 340px;
+}
+
+.dial {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  font-weight: 600;
+  line-height: 20px;
+
+  .reading {
+    font-weight: 400;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+/* Sürgünün topuzu da bir kar topu. */
+@mixin track {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 36%, transparent);
+}
+
+@mixin thumb {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 32%,
+    var(--snow-light) 42%,
+    var(--snow-body) 66%,
+    var(--snow-shade)
+  );
+}
+
+.dial input::-webkit-slider-runnable-track {
+  @include track;
+}
+
+.dial input::-webkit-slider-thumb {
+  @include thumb;
+  margin-top: -9px;
+  appearance: none;
+}
+
+.dial input::-moz-range-track {
+  @include track;
+}
+
+.dial input::-moz-range-thumb {
+  @include thumb;
+}
+
+.actions button:focus-visible,
+.send:focus-visible,
+.dial input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 3em; /* yazı iki satıra çıkınca sayfa oynamasın */
+  margin: 10px 0 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}

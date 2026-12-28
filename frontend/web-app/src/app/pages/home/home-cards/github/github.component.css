@@ -1,0 +1,16 @@
+.text {
+  position: absolute;
+  left: 40%;
+  width: 0%;
+  opacity: 0;
+  color: rgb(0, 0, 0);
+  transition-duration: 0.3s;
+}
+.Btn:hover .text {
+  opacity: 1;
+  width: 80%;
+  left: 22%;
+  transition-duration: 0.4s;
+  padding-right: 10px;
+  white-space: nowrap;
+}

@@ -1,0 +1,29 @@
+# Node.js ve Angular derleme çıktıları
+**/node_modules/
+**/dist/
+**/.angular/cache/
+**/coverage/
+**/out-tsc/
+
+# Java derleme çıktıları
+**/target/
+**/build/
+
+# Yerel ortam değişkenleri
+**/.env
+**/.env.*
+!**/.env.example
+
+# Yerel Angular ortam ayarları
+/frontend/web-app/src/environments/environment.ts
+/frontend/web-app/src/environments/environment.development.ts
+
+# İşletim sistemi ve IDE dosyaları
+.idea/
+*.iml
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+*.log
+AGENTS.md
